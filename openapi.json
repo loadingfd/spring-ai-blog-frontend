@@ -1,0 +1,67 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "API Documentation",
+    "version" : "1.0"
+  },
+  "paths" : {
+    "/chat/explain" : {
+      "post" : {
+        "summary" : "主题讲解 - 根据用户输入的主题，通过plan拆解和搜索tool调用，获取相关知识讲解",
+        "description" : "主题讲解 - 根据用户输入的主题，通过plan拆解和搜索tool调用，获取相关知识讲解",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "required" : [ "content" ],
+                "type" : "object",
+                "properties" : {
+                  "sessionId" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "content" : {
+                    "type" : "string",
+                    "description" : ""
+                  },
+                  "useRetrieval" : {
+                    "type" : "boolean",
+                    "description" : "",
+                    "default" : "false"
+                  }
+                },
+                "description" : "包含主题内容和会话ID的消息对象"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "object",
+                    "properties" : {
+                      "sessionId" : {
+                        "type" : "string",
+                        "description" : ""
+                      },
+                      "content" : {
+                        "type" : "string",
+                        "description" : ""
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : { }
+}

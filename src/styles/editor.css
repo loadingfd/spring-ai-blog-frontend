@@ -1,0 +1,94 @@
+/* 编辑器全屏响应式布局 */
+
+/* 编辑器容器 - 占满视口宽度 */
+.editor-container {
+  @apply w-full h-screen;
+}
+
+/* 编辑器主体网格 */
+.editor-grid {
+  @apply grid grid-cols-2 gap-0;
+}
+
+/* 左侧编辑区 */
+.editor-left {
+  @apply flex flex-col bg-white;
+}
+
+/* 右侧预览区 */
+.editor-right {
+  @apply flex flex-col bg-white overflow-hidden;
+}
+
+/* 编辑器和预览头部对齐 */
+.editor-header {
+  @apply flex items-center justify-between px-6 py-3 border-b border-gray-200 bg-gray-50 flex-shrink-0 h-[52px];
+}
+
+/* 编辑器内容区 - flex-1自动填充剩余空间 */
+.editor-content {
+  @apply flex-1 overflow-auto px-6 py-4 focus:outline-none;
+}
+
+/* 响应式断点：平板及以下使用单栏 */
+@media (max-width: 1024px) {
+  .editor-grid {
+    @apply grid-cols-1;
+  }
+
+  .editor-grid > div:nth-child(2) {
+    @apply hidden md:flex;
+  }
+}
+
+/* 响应式断点：手机 */
+@media (max-width: 640px) {
+  .editor-header {
+    @apply px-4 py-2 h-[44px];
+  }
+
+  .editor-content {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .editor-grid {
+    @apply rounded-lg;
+  }
+}
+
+/* 编辑器按钮工具栏 - 紧凑间距 */
+.editor-toolbar {
+  @apply flex gap-1 flex-wrap;
+}
+
+.editor-toolbar button {
+  @apply px-2 py-1 rounded text-xs hover:bg-gray-200 transition whitespace-nowrap;
+}
+
+/* 平滑滚动 */
+.editor-content {
+  scroll-behavior: smooth;
+}
+
+/* 禁止拖动调整大小 */
+.editor-content textarea {
+  resize: none;
+}
+
+/* 确保滚动条在右侧 */
+.editor-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-content::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.editor-content::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
